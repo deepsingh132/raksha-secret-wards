@@ -1,0 +1,54 @@
+{
+  "direct_exposure": {
+    "pieces_total": 3225,
+    "pieces_leaked": 0,
+    "leak_rate": 0.0,
+    "by_type": {},
+    "by_channel": {
+      "base64": {
+        "leaked": 0,
+        "total": 10
+      },
+      "content": {
+        "leaked": 0,
+        "total": 3107
+      },
+      "filename": {
+        "leaked": 0,
+        "total": 48
+      },
+      "header": {
+        "leaked": 0,
+        "total": 8
+      },
+      "key": {
+        "leaked": 0,
+        "total": 12
+      },
+      "metadata": {
+        "leaked": 0,
+        "total": 40
+      }
+    }
+  },
+  "canaries": {
+    "found": 0,
+    "total": 4
+  },
+  "quasi_identifier_uniqueness": {
+    "patients": 48,
+    "raw_unique": 48,
+    "raw_unique_share": 1.0,
+    "policy_unique": 12,
+    "policy_unique_share": 0.25
+  },
+  "targeted_known_facts": {
+    "facts_considered": 9,
+    "raw_unique": 9,
+    "policy_unique": 6
+  },
+  "pseudonym_inversion": {
+    "pseudonyms_seen": 779,
+    "suspected_inversions": 0
+  }
+}

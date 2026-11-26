@@ -1,0 +1,4 @@
+# The firewall intentionally uses only the Python standard library so that the
+# offline evaluation has no dependency or wheel-availability failure mode.
+# Optional local tooling (not required at run time):
+#   rapidfuzz, jellyfish, indic-transliteration, cryptography, fhir.resources

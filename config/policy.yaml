@@ -1,0 +1,8 @@
+# Privacy policy for the RAKSHA Secret Wards firewall.
+# The band must always contain the true age; wider bands are used only when
+# a rare-condition / small-cell risk flag is raised.
+age_band_years: 5
+risk_age_band_years: 10
+date_shift_max_days: 180
+min_group_size: 5
+rare_condition_max: 2
