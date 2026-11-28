@@ -336,9 +336,3 @@ No LLMs, no generative models, no pretrained transformers, no hosted AI, no netw
 calls at run time. The only "model" is deterministic rules, gazetteers and phonetic
 matching implemented in the repository. All data used for development is the
 organisers' synthetic practice set.
-
----
-
-## 11. Team
-
-Team RAKSHA — replace this line with your members and contact before submission.
