@@ -410,6 +410,32 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def authorized(self) -> bool:
+        password = getattr(self.server, "demo_password", "")
+        if not password:
+            return True
+        header = self.headers.get("Authorization", "")
+        if not header.lower().startswith("basic "):
+            return False
+        try:
+            decoded = base64.b64decode(header.split(None, 1)[1]).decode("utf-8")
+            user, supplied = decoded.split(":", 1)
+        except (ValueError, UnicodeDecodeError, binascii.Error):
+            return False
+        expected_user = getattr(self.server, "demo_user", "raksha")
+        return (secrets.compare_digest(user, expected_user)
+                and secrets.compare_digest(supplied, password))
+
+    def require_auth(self) -> bool:
+        if self.authorized():
+            return True
+        self.send_response(401)
+        self.send_header("WWW-Authenticate", 'Basic realm="RAKSHA demo"')
+        self.send_header("Content-Length", "0")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        return False
+
     def send_download(self, path: Path, download_name: str) -> None:
         try:
             body = path.read_bytes()
@@ -487,6 +513,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
         path = parsed.path
+
+        if path != "/api/health" and not self.require_auth():
+            return
 
         if path in {"/", "/index.html"}:
             self.send_static(STATIC / "index.html")
@@ -580,6 +609,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
+        if not self.require_auth():
+            return
         args = self.server.build_args  # type: ignore[attr-defined]
 
         if parsed.path == "/api/run":
@@ -728,12 +759,15 @@ class DemoServer(ThreadingHTTPServer):
     allow_reuse_address = True
 
     def __init__(self, address, handler, *, input_dir: Path, truth_path: Path,
-                 kit: Path, build_args: argparse.Namespace):
+                 kit: Path, build_args: argparse.Namespace, demo_user: str = "raksha",
+                 demo_password: str = ""):
         super().__init__(address, handler)
         self.input_dir = input_dir
         self.truth_path = truth_path
         self.kit = kit
         self.build_args = build_args
+        self.demo_user = demo_user
+        self.demo_password = demo_password
 
 
 def main() -> int:
@@ -746,6 +780,10 @@ def main() -> int:
     parser.add_argument("--no-build", action="store_true",
                         help="serve an existing run without rebuilding")
     parser.add_argument("--open", action="store_true", help="open the browser")
+    parser.add_argument("--demo-user", default=os.environ.get("DEMO_USER", "raksha"),
+                        help="basic-auth username when DEMO_PASSWORD is set")
+    parser.add_argument("--demo-password", default=os.environ.get("DEMO_PASSWORD", ""),
+                        help="basic-auth password; empty disables auth")
     args = parser.parse_args()
 
     input_dir = Path(args.input).resolve()
@@ -771,11 +809,16 @@ def main() -> int:
 
     try:
         server = DemoServer((args.host, args.port), Handler, input_dir=input_dir,
-                            truth_path=truth_path, kit=kit_dir, build_args=args)
+                            truth_path=truth_path, kit=kit_dir, build_args=args,
+                            demo_user=args.demo_user,
+                            demo_password=args.demo_password)
     except OSError as exc:
         print(f"Could not bind {args.host}:{args.port}: {exc}", file=sys.stderr)
         print("Try another port with --port 8766.", file=sys.stderr)
         return 2
+    if args.host not in {"127.0.0.1", "localhost"} and not args.demo_password:
+        print("WARNING: DEMO_PASSWORD is empty; the cockpit is publicly accessible.",
+              file=sys.stderr)
     url = f"http://{args.host}:{args.port}"
     print(f"RAKSHA demo cockpit  ·  {url}")
     print("Ctrl-C to stop.")

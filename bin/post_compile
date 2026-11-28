@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Heroku build step: fetch the organiser kit beside the submission.
+# The cockpit expects ../secret-wards-kit locally; in a slug it is /app/secret-wards-kit.
+set -euo pipefail
+
+rm -rf secret-wards-kit
+git clone --depth 1 https://github.com/kartikeyajay2006/Secret-Wards.git secret-wards-kit
+rm -rf secret-wards-kit/.git
