@@ -1,6 +1,18 @@
 # 5-minute demo script
 
-**Before the demo**
+**Recommended: run the cockpit.** It executes the same pipeline and gives you
+the before/after inspector, attacker comparison, identity clusters and policy
+panel in one window.
+
+```bash
+python3 demo/server.py
+# open http://127.0.0.1:8765
+```
+
+Click **Run** once before the judges arrive, then use the tabs as the script
+below. The CLI path still works as a fallback.
+
+**CLI fallback (before the demo)**
 
 ```bash
 rm -rf /tmp/raksha-demo && mkdir -p /tmp/raksha-demo
@@ -24,8 +36,9 @@ medicine.”
 ## 0:30–1:15 — The raw attack
 
 Open a raw discharge summary. Point at the name, phone, Aadhaar, village, PIN,
-admission/discharge dates and rare diagnosis. Run the practice attacker or show
-the raw leak table.
+admission/discharge dates and rare diagnosis. If you are using the cockpit, point
+at the hero card: the scan line touches each row and swaps the raw value for the
+release value; clinical rows keep their value and get a green check.
 
 “This is what the attacker sees. Names are the easy part; the quasi-identifiers
 are the real problem.”
@@ -45,6 +58,10 @@ files 200 sanitized 196 quarantined 4 records 819
 ```
 
 “No network, no GPU, no LLM. About five seconds on the practice set, 36 MB peak.”
+
+If the judges ask “can it handle my data?”, click **Upload**, choose a file or
+folder, and show the same release in the inspector. **Back to practice** returns
+to the official dataset.
 
 ## 2:15–3:15 — The attack fails
 
@@ -69,6 +86,9 @@ Open the sanitized discharge summary. Show:
 
 “We shifted the dates per patient and generalised the village to the district.
 The clinical values are untouched.”
+
+Click **Download release** to show the patched file leaving the cockpit as the
+same format it arrived in.
 
 ## 4:15–4:30 — Hidden channels
 
