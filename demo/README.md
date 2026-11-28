@@ -73,6 +73,17 @@ Useful flags:
 | `--open` | open the browser after the server is up |
 | `--host 127.0.0.1` | bind address (keep it on localhost) |
 | `--port 8765` | port |
+| `--demo-user` / `--demo-password` | HTTP Basic Auth for a shared deployment; also `DEMO_USER` / `DEMO_PASSWORD` |
+
+For a screenshot or a clean URL, add `?static=1` to disable animation and
+`?upload=1` to open the upload sheet:
+
+```text
+http://127.0.0.1:8765/?static=1#overview
+http://127.0.0.1:8765/?static=1&upload=1
+```
+
+Heroku deployment is documented in [`../docs/DEPLOY_HEROKU.md`](../docs/DEPLOY_HEROKU.md).
 
 ## How it works
 

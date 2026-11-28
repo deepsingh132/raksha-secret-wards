@@ -198,6 +198,7 @@
     if (!card || !rowsHost || !line) return;
     const rows = Array.from(rowsHost.querySelectorAll(".doc-row"));
     const badge = document.querySelector("#docBadge");
+    const staticShot = document.documentElement.classList.contains("static-shot");
     const reduce = window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -209,6 +210,13 @@
       badge.classList.toggle("is-raw", state === "raw");
       badge.classList.toggle("is-scan", state === "scan");
     };
+
+    if (staticShot) {
+      rows.forEach((row) => row.classList.add("is-clean"));
+      setBadge("release");
+      line.style.display = "none";
+      return;
+    }
 
     if (reduce) {
       rows.forEach((row) => row.classList.add("is-clean"));
@@ -1726,6 +1734,10 @@
   // boot
   // ---------------------------------------------------------------
   function init() {
+    const params = new URLSearchParams(location.search || "");
+    if (params.get("static") === "1") {
+      document.documentElement.classList.add("static-shot");
+    }
     let stored = null;
     try { stored = localStorage.getItem("raksha-theme"); } catch (e) { /* ignore */ }
     const preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -1737,6 +1749,9 @@
     initDocScan();
     const hash = location.hash.replace("#", "");
     activateTab(TABS.includes(hash) ? hash : "overview", false);
+    if (params.get("upload") === "1") {
+      setTimeout(openUpload, 700);
+    }
 
     refresh().catch((error) => {
       console.error(error);
