@@ -220,6 +220,25 @@ python3 check_submission.py --repo . --run
 `config/policy.yaml` controls the age bands, date-shift range and k-anonymity
 threshold. `RAKSHA_SECRET` is supplied by the evaluator; never commit it.
 
+### Demo cockpit
+
+For the live demo, run the local UI. It executes the same pipeline and renders
+the measured result; it is not part of the evaluator runtime.
+
+```bash
+python3 demo/server.py
+# open http://127.0.0.1:8765
+```
+
+The **Run** button re-runs the firewall on the practice set and refreshes the
+before/after inspector, attacker comparison, identity clusters and policy panel.
+Use **Upload** to sanitize your own files or a folder with the same pipeline; the
+release opens in the inspector, and **Download release** saves the sanitized file.
+**Back to practice** returns to the official practice demo. Custom runs are
+contract-checked but truth-based attack scoring is practice-only. The server binds
+`127.0.0.1` by default. See [`demo/README.md`](demo/README.md) for flags and
+architecture.
+
 ---
 
 ## 7. Repository layout
@@ -230,6 +249,12 @@ threshold. `RAKSHA_SECRET` is supplied by the evaluator; never commit it.
 ├── main.py                     CLI entry point
 ├── requirements.txt            stdlib-only declaration
 ├── config/policy.yaml          privacy policy thresholds
+├── demo/                       local demo cockpit (not used at evaluation)
+│   ├── server.py               stdlib HTTP server + JSON API
+│   ├── build_demo.py           runs pipeline + checks + attack proxy
+│   ├── build_custom.py         runs the pipeline on an upload
+│   ├── xlsx_to_csv.py          stdlib Excel-to-CSV bridge for uploads
+│   └── static/                 Apple-style HTML/CSS/JS, no frameworks
 ├── rakshak/                    pipeline package
 │   ├── config.py               policy + secret
 │   ├── patterns.py             identifiers, clinical context, stopwords
