@@ -4,6 +4,9 @@
 
 > *Remove the patient. Keep the medicine.*
 
+**Live demo:** [raksha-secret-wards-896244cbf3f2.herokuapp.com](https://raksha-secret-wards-896244cbf3f2.herokuapp.com)  
+*Protected by HTTP Basic Auth; credentials are shared with judges separately.*
+
 RAKSHA is an offline, CPU-only, LLM-free privacy firewall for messy Indian hospital
 records. It ingests CSV, TSV, JSON, FHIR R4, XML and free-text notes in English,
 Hindi and Hinglish; removes direct and quasi-identifiers; preserves every clinical
