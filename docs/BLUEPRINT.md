@@ -552,8 +552,8 @@ Scanned after export:
   ],
   "counts": {
     "files_total": 200, "files_sanitized": 196, "files_quarantined": 4,
-    "records_processed": 819, "identifiers_detected": 4703,
-    "records_linked": 779, "records_generalized": 86,
+    "records_processed": 819, "identifiers_detected": 4608,
+    "records_linked": 778, "records_generalized": 86,
     "records_suppressed": 0, "records_quarantined": 0
   },
   "entities": {"PATIENT_NAME": 962, "PHONE": 308, "...": 0},

@@ -335,9 +335,14 @@ class NameIndex:
     def _known_match(self, text: str) -> set[str]:
         norm = normalize_name(text)
         roles = set(self.variants.get(norm, set()))
-        key = phonetic_key(norm)
-        if key:
-            roles |= self.phonetic.get(key, set())
+        # A single short token that happens to share a consonant skeleton with a
+        # name ("Type" -> "Tipu", "day" -> "Daya") is not evidence.  Exact
+        # gazetteer variants still match; fuzzy phonetic matching is reserved for
+        # full names or longer tokens that are not common data words.
+        if len(norm.split()) > 1 or (len(norm) >= 5 and norm not in NON_NAME_TOKENS):
+            key = phonetic_key(norm)
+            if key:
+                roles |= self.phonetic.get(key, set())
         return roles
 
     def find_known(self, text: str) -> list[NameSpan]:

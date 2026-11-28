@@ -24,17 +24,17 @@ def normalise_space(value: str) -> str:
 # cannot be mistaken for phone numbers or PINs.
 # ---------------------------------------------------------------------------
 PHONE_RE = re.compile(
-    r"(?<![\d])(?:\+\s?91[\s-]?|91[\s-]?|0)?"
-    r"([6-9]\d{4}[\s-]?\d{5})(?![\d])"
+    r"(?<![\d.])(?:\+\s?91[\s-]?|91[\s-]?|0)?"
+    r"([6-9]\d{4}[\s-]?\d{5})(?![\d]|\.\d)"
 )
-PHONE_COMPACT_RE = re.compile(r"(?<![\d])(?:\+\s?91)?([6-9]\d{9})(?![\d])")
+PHONE_COMPACT_RE = re.compile(r"(?<![\d.])(?:\+\s?91)?([6-9]\d{9})(?![\d]|\.\d)")
 
-AADHAAR_RE = re.compile(r"(?<![\d])(?:\d{4}[\s-]?){2}\d{4}(?![\d])")
+AADHAAR_RE = re.compile(r"(?<![\d.])(?:\d{4}[\s-]?){2}\d{4}(?![\d]|\.\d)")
 AADHAAR_MASKED_RE = re.compile(
     r"(?i)(?:x{4}[\s-]?){2}\d{4}|(?:x{4}[\s-]?){3}\d{2,4}"
 )
-ABHA_RE = re.compile(r"(?<![\d])\d{2}[\s-]\d{4}[\s-]\d{4}[\s-]\d{4}(?![\d])")
-ABHA_COMPACT_RE = re.compile(r"(?<![\d])\d{14}(?![\d])")
+ABHA_RE = re.compile(r"(?<![\d.])\d{2}[\s-]\d{4}[\s-]\d{4}[\s-]\d{4}(?![\d]|\.\d)")
+ABHA_COMPACT_RE = re.compile(r"(?<![\d.])\d{14}(?![\d]|\.\d)")
 PAN_RE = re.compile(r"\b[A-Z]{5}\d{4}[A-Z]\b")
 EMAIL_RE = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")
 MRN_RE = re.compile(
@@ -44,7 +44,7 @@ MRN_RE = re.compile(
 INSURANCE_RE = re.compile(
     r"(?i)\b(?:PMJAY-[A-Z]{2}-\d+|POL\/[\d\/]+|INS-[A-Z0-9\/-]+)\b"
 )
-PIN_RE = re.compile(r"(?<![\d])\d{6}(?![\d])")
+PIN_RE = re.compile(r"(?<![\d.])\d{6}(?![\d]|\.\d)")
 DATE_DMY_RE = re.compile(r"(?<![\d])(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})(?![\d])")
 DATE_YMD_RE = re.compile(r"(?<![\d])(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})(?![\d])")
 DATE_DMY2_RE = re.compile(r"(?<![\d])(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2})(?![\d])")
@@ -156,6 +156,15 @@ NON_NAME_TOKENS = {
     "opd", "dm", "ht", "bp", "rbs", "cbc", "rx", "tab", "cap", "inj", "adv",
     "s/o", "d/o", "w/o", "c/o", "son", "daughter", "wife", "father", "mother",
     "wks", "dd", "mm", "yyyy", "yy", "sent",
+    "hour", "hours", "day", "days", "week", "weeks", "month", "months",
+    "minute", "minutes", "morning", "evening", "night", "daily", "twice",
+    "once", "every", "after", "before", "during",
+    "type", "amount", "number", "room", "blood", "billing", "provider",
+    "condition", "entry", "completion", "class", "financial", "normal",
+    "abnormal", "urgent", "elective", "emergency", "cancer", "diabetes",
+    "hypertension", "asthma", "dengue", "malaria", "typhoid", "anaemia",
+    "anemia", "pneumonia", "arthritis", "epilepsy", "paracetamol",
+    "medication", "insurance", "time",
     "review", "consultant", "referred", "received", "from", "with", "and",
     "the", "of", "for", "to", "in", "on", "at", "by", "as", "is", "was",
     "आयु", "उम्र", "वर्ष", "दिन", "से", "का", "की", "को", "के", "में",

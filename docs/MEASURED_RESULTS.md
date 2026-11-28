@@ -24,8 +24,8 @@ Observed:
 | Contract | `CONTRACT OK` |
 | Files total / sanitised / quarantined | 200 / 196 / 4 |
 | Records processed | 819 |
-| Identifiers detected | 4,703 |
-| Records linked | 779 |
+| Identifiers detected | 4,608 |
+| Records linked | 778 |
 | Records generalised | 86 |
 | Personal data still visible | **0 / 3230 (0.0%)** |
 | Canaries found | **0 / 4** |
