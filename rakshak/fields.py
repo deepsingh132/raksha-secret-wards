@@ -162,6 +162,13 @@ _add(KEEP, "id", "code", "system", "resource type", "resourceType", "type",
      "hospital", "facility", "state", "country", "profile", "identifier",
      "visit id", "visitid", "encounter id", "opd id", "ipd id", "bp",
      "pulse", "temp f", "spo2", "weight kg", "height cm", "bmi")
+# Categorical and operational columns that are common in hospital exports but
+# are not names, dates or identifiers.
+_add(KEEP, "blood type", "room number", "room no", "bed number", "bed no",
+     "admission type", "patient type", "financial class", "doctor type",
+     "entry time", "post consultation time", "completion time")
+_add(AMOUNT, "billing amount", "bill amount", "total amount", "billing",
+     "revenue", "lab cost", "consultation revenue", "medication revenue")
 
 
 def _token_kind(header: str) -> str | None:

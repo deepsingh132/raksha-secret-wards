@@ -10,6 +10,7 @@ from pathlib import Path
 
 from rakshak.config import Settings
 from rakshak.detect import Detector, SanitizeContext
+from rakshak.fields import AMOUNT, KEEP, classify_header
 from rakshak.model import Evidence, FileInfo, RecordPlan
 from rakshak.names import NameIndex
 from rakshak.pipeline import run
@@ -60,6 +61,8 @@ class TestContextDetection(unittest.TestCase):
         self.names.add_name("Asha Rajput", "patient")
         self.names.add_name("Naresh Chauhan", "relative")
         self.names.add_name("Mukesh", "patient")
+        self.names.add_name("Harish Pandey", "patient")
+        self.names.add_name("Tipu", "patient")
         self.names.add_village("Bhimnagar")
         self.detector = Detector(self.names, dt.date(2026, 11, 20))
         self.ctx = SanitizeContext(
@@ -92,6 +95,25 @@ class TestContextDetection(unittest.TestCase):
         out = self.clean(text)
         self.assertIn("C/O fever x 3 days", out)
         self.assertIn("K/C/O DM2 x 8 yrs", out)
+
+    def test_common_time_words_are_not_names(self):
+        text = "Paracetamol 650 mg every 6 hours; follow up on day 3."
+        out = self.clean(text)
+        self.assertIn("every 6 hours", out)
+        self.assertIn("on day 3", out)
+        self.assertNotIn("PSN-", out)
+
+    def test_categorical_headers_are_kept(self):
+        self.assertEqual(classify_header("Blood Type"), KEEP)
+        self.assertEqual(classify_header("Admission Type"), KEEP)
+        self.assertEqual(classify_header("Room Number"), KEEP)
+        self.assertEqual(classify_header("Billing Amount"), AMOUNT)
+        self.assertEqual(self.clean("Blood Type"), "Blood Type")
+        self.assertEqual(self.clean("Admission Type"), "Admission Type")
+
+    def test_decimal_amount_is_not_an_aadhaar(self):
+        text = "Billing Amount 18856.281305978155"
+        self.assertEqual(self.clean(text), text)
 
     def test_mrn_does_not_match_admission(self):
         out = self.clean("Date of Admission: 24/09/2026")
