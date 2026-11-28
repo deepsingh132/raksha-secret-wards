@@ -19,7 +19,7 @@ five-minute demo:
 The UI is a demo layer only. The submission still runs through
 `raksha.toml` → `main.py`; none of this code is imported at evaluation time.
 
-**Hosted demo:** [raksha-secret-wards-896244cbf3f2.herokuapp.com](https://raksha-secret-wards-896244cbf3f2.herokuapp.com)  
+**Hosted demo:** [raksha.mandeep.app](https://raksha.mandeep.app)  
 Protected by HTTP Basic Auth; credentials are shared with judges separately.
 
 ## Run

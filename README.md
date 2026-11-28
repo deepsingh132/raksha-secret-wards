@@ -4,7 +4,7 @@
 
 > *Remove the patient. Keep the medicine.*
 
-**Live demo:** [raksha-secret-wards-896244cbf3f2.herokuapp.com](https://raksha-secret-wards-896244cbf3f2.herokuapp.com)  
+**Live demo:** [raksha.mandeep.app](https://raksha.mandeep.app)  
 *Protected by HTTP Basic Auth; credentials are shared with judges separately.*
 
 RAKSHA is an offline, CPU-only, LLM-free privacy firewall for messy Indian hospital

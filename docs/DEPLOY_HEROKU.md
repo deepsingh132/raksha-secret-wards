@@ -10,7 +10,10 @@ This guide deploys the **demo cockpit** only. The hackathon evaluator still runs
 | App | `raksha-secret-wards` |
 | Region | `eu` |
 | Dyno | Basic (512 MB) |
-| URL | https://raksha-secret-wards-896244cbf3f2.herokuapp.com |
+| URL | https://raksha.mandeep.app |
+| Heroku URL | https://raksha-secret-wards-896244cbf3f2.herokuapp.com |
+| Custom domain | `raksha.mandeep.app` → `vascular-stoat-2fk1cuc3wtml2kyx4vkpcpyo.herokudns.com` |
+| DNS | Name.com, CNAME `raksha`, TTL 300 |
 | Auth | HTTP Basic Auth (`DEMO_USER` / `DEMO_PASSWORD` config vars) |
 
 The running app is on the practice set. The 55,500-row demo needs a Standard-2X
