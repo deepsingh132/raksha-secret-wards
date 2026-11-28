@@ -15,6 +15,24 @@ model download, no network call, no GPU, no LLM, and no pretrained transformer.
 
 ---
 
+## See RAKSHA in action
+
+**A working cockpit for the complete privacy firewall — measured overview, row-by-row inspection, attacker arena, identity clusters and policy.**
+
+![RAKSHA cockpit overview](docs/screenshots/01-overview.png)
+
+| **Before / after inspector** | **Attacker arena** |
+|:---:|:---:|
+| ![RAKSHA inspector](docs/screenshots/02-inspect.png) | ![RAKSHA attacker comparison](docs/screenshots/03-attacker.png) |
+| **One patient, one pseudonym** | **Upload and release** |
+| ![RAKSHA identity clusters](docs/screenshots/04-identity.png) | ![RAKSHA upload sheet](docs/screenshots/05-upload.png) |
+
+*Screenshots are from the local cockpit running on the synthetic practice set.
+The raw pane deliberately shows the synthetic “before” state; the release pane
+shows what leaves the firewall.*
+
+---
+
 ## 1. What it does
 
 | Input | Output |
@@ -237,7 +255,8 @@ release opens in the inspector, and **Download release** saves the sanitized fil
 **Back to practice** returns to the official practice demo. Custom runs are
 contract-checked but truth-based attack scoring is practice-only. The server binds
 `127.0.0.1` by default. See [`demo/README.md`](demo/README.md) for flags and
-architecture.
+architecture, and [`docs/DEPLOY_HEROKU.md`](docs/DEPLOY_HEROKU.md) for the
+Heroku deployment path.
 
 ---
 
