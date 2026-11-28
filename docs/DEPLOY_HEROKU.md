@@ -3,6 +3,19 @@
 This guide deploys the **demo cockpit** only. The hackathon evaluator still runs
 `raksha.toml` → `main.py` and does not use Heroku.
 
+## Current deployment
+
+| Item | Value |
+|---|---|
+| App | `raksha-secret-wards` |
+| Region | `eu` |
+| Dyno | Basic (512 MB) |
+| URL | https://raksha-secret-wards-896244cbf3f2.herokuapp.com |
+| Auth | HTTP Basic Auth (`DEMO_USER` / `DEMO_PASSWORD` config vars) |
+
+The running app is on the practice set. The 55,500-row demo needs a Standard-2X
+dyno; see the sizing table below.
+
 ## What is already wired
 
 | File | Purpose |
