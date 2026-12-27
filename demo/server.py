@@ -412,7 +412,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def authorized(self) -> bool:
         password = getattr(self.server, "demo_password", "")
-        if not password:
+        public_password = getattr(self.server, "demo_public_password", "")
+        if not password and not public_password:
             return True
         header = self.headers.get("Authorization", "")
         if not header.lower().startswith("basic "):
@@ -422,9 +423,17 @@ class Handler(BaseHTTPRequestHandler):
             user, supplied = decoded.split(":", 1)
         except (ValueError, UnicodeDecodeError, binascii.Error):
             return False
-        expected_user = getattr(self.server, "demo_user", "raksha")
-        return (secrets.compare_digest(user, expected_user)
-                and secrets.compare_digest(supplied, password))
+        # The original shared credential can stay private for judges while a
+        # second, clearly-labelled portfolio demo credential is also accepted.
+        pairs = []
+        if password:
+            pairs.append((getattr(self.server, "demo_user", "raksha"), password))
+        if public_password:
+            pairs.append((getattr(self.server, "demo_public_user", "demo"), public_password))
+        return any(
+            secrets.compare_digest(user, expected_user) and secrets.compare_digest(supplied, expected_password)
+            for expected_user, expected_password in pairs
+        )
 
     def require_auth(self) -> bool:
         if self.authorized():
@@ -760,7 +769,8 @@ class DemoServer(ThreadingHTTPServer):
 
     def __init__(self, address, handler, *, input_dir: Path, truth_path: Path,
                  kit: Path, build_args: argparse.Namespace, demo_user: str = "raksha",
-                 demo_password: str = ""):
+                 demo_password: str = "", demo_public_user: str = "demo",
+                 demo_public_password: str = ""):
         super().__init__(address, handler)
         self.input_dir = input_dir
         self.truth_path = truth_path
@@ -768,6 +778,8 @@ class DemoServer(ThreadingHTTPServer):
         self.build_args = build_args
         self.demo_user = demo_user
         self.demo_password = demo_password
+        self.demo_public_user = demo_public_user
+        self.demo_public_password = demo_public_password
 
 
 def main() -> int:
@@ -784,6 +796,10 @@ def main() -> int:
                         help="basic-auth username when DEMO_PASSWORD is set")
     parser.add_argument("--demo-password", default=os.environ.get("DEMO_PASSWORD", ""),
                         help="basic-auth password; empty disables auth")
+    parser.add_argument("--demo-public-user", default=os.environ.get("DEMO_PUBLIC_USER", "demo"),
+                        help="optional second basic-auth username for the public portfolio demo")
+    parser.add_argument("--demo-public-password", default=os.environ.get("DEMO_PUBLIC_PASSWORD", ""),
+                        help="optional second basic-auth password; empty disables the public credential")
     args = parser.parse_args()
 
     input_dir = Path(args.input).resolve()
@@ -811,7 +827,9 @@ def main() -> int:
         server = DemoServer((args.host, args.port), Handler, input_dir=input_dir,
                             truth_path=truth_path, kit=kit_dir, build_args=args,
                             demo_user=args.demo_user,
-                            demo_password=args.demo_password)
+                            demo_password=args.demo_password,
+                            demo_public_user=args.demo_public_user,
+                            demo_public_password=args.demo_public_password)
     except OSError as exc:
         print(f"Could not bind {args.host}:{args.port}: {exc}", file=sys.stderr)
         print("Try another port with --port 8766.", file=sys.stderr)
